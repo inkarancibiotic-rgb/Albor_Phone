@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primer móvil, demostración</title>
+<meta name="claude:search" content="Maqueta interactiva de un primer móvil minimalista para menores, con dos vistas: el móvil del hijo, en texto blanco sobre negro, y el panel de los padres, con resumen semanal, avisos, solicitudes y ajustes. Se piden y aprueban permisos, se cambian horarios y se guardan notas. Datos inventados. Dumbphone, launcher de texto, control parental.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#ffd23f;--ink:#111;--p:#fff;--a:#1f3fd6;--soft:#eef0fb;--line:#d5d7e2;--mut:#55586a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+input,select{font-size:16px;min-height:44px;width:100%;border:1.5px solid #777b8c;border-radius:6px;background:transparent;padding:8px 10px}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1180px;margin:auto;padding:18px 16px 12px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05}
+header p{font-size:15px;margin-top:4px}
+.seg{display:flex;border:2px solid #111;border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 14px;flex:1 0 auto;white-space:nowrap}
+.seg [aria-pressed=true]{background:#111;color:#fff}
+#sw{display:none;width:100%}
+main{max-width:1180px;margin:auto;padding:6px 16px 40px;display:grid;grid-template-columns:372px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:899px){#sw{display:flex}main{grid-template-columns:minmax(0,1fr)}main.h #pa,main.p #ph{display:none}}
+</style>
+<header><div><h1>Primer móvil</h1><p><b>Demostración.</b> Datos inventados. No bloquea ni vigila nada.</p></div>
+<div><div class="seg" role="group" aria-label="Hora simulada"><button id="t0" data-a="time" data-v="1050">Tarde, 17:30</button><button id="t1" data-a="time" data-v="1330">Noche, 22:10</button></div></div>
+<div class="seg" id="sw" role="group" aria-label="Vista"><button id="v0" data-a="view" data-v="hijo">Móvil del hijo</button><button id="v1" data-a="view" data-v="padres">Panel de padres</button></div></header>
+<main id="m" class="h">
+<style>
+#ph{background:#000;color:#fff;border-radius:38px;padding:22px 24px 26px;height:720px;display:flex;flex-direction:column;box-shadow:0 0 0 3px #3b3b3b,0 0 0 9px #161616;margin:9px auto;width:100%;max-width:372px;--a:#fff}
+#ph .st{display:flex;justify-content:space-between;font-size:15px}
+#ph .big{font-size:64px;line-height:1;margin:26px 0 4px}
+#cs{flex:1;overflow-y:auto;margin-top:8px;padding:3px}
+#cs button,#cs a{color:#fff;background:none;border:0;text-align:left;text-decoration:none}
+#cs .it{display:flex;width:100%;align-items:center;font-size:25px;min-height:50px;padding:4px 0}
+#cs .sm{font-size:17px;min-height:44px;color:#c9c9c9;display:block;width:100%;padding:6px 0}
+#cs .b{border:1.5px solid #fff;border-radius:6px;padding:8px 14px;text-align:center;display:block;width:100%;margin-top:10px}
+#cs h2{font-size:28px;line-height:1.15;margin:6px 0 14px}#cs p{margin:0 0 12px}
+#cs li{border-bottom:1px solid #444;padding:8px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
+#cs hr{border:0;border-top:1px solid #444;margin:14px 0 8px}
+#cs input,#cs select{color-scheme:dark;margin-bottom:8px}#cs select{background:#000}
+#cs .k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#cs .k button{border:1px solid #777;border-radius:6px;text-align:center;font-size:22px;min-height:52px}
+#cs img{max-width:100%;border-radius:4px}
+@media(max-width:480px){#ph{height:min(720px,calc(100vh - 210px));min-height:540px}}
+</style>
+<section id="ph" aria-label="Móvil del hijo"><div class="st"><span id="ck"></span><span>85 %</span></div><div id="cs"></div></section>
+<style>
+#pa{background:var(--p);border-radius:14px;padding:22px clamp(16px,3vw,34px) 30px;margin-top:9px;min-height:720px}
+.tabs{display:flex;overflow-x:auto;gap:4px;border-bottom:2px solid #111;margin-bottom:22px}
+.tabs button{flex:none;border:0;background:none;padding:8px 12px;border-radius:6px 6px 0 0}
+.tabs [aria-pressed=true]{background:#111;color:#fff}
+.n{background:var(--a);color:#fff;border-radius:10px;padding:0 7px;font-size:14px;margin-left:6px}
+#pc h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:6px}#pc h3{font-size:19px;margin:28px 0 8px}
+.mut{color:var(--mut);font-size:15px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:210px;margin-top:18px}
+.wk div{display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:14px;height:100%}
+.wk span{display:flex;align-items:end;gap:3px;width:100%;height:150px;justify-content:center}
+.wk i{display:block;width:42%;border-radius:3px 3px 0 0;background:var(--a)}.wk i+i{background:#b9c2f0}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:5px 0}
+.row i{display:block;height:16px;background:var(--a);border-radius:2px}.row b{text-align:right}
+#pc li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+#pc li>div{flex:1 1 200px;overflow-wrap:anywhere}
+.bt{border:2px solid #111;background:#fff;border-radius:7px;padding:6px 14px}.bt.y{background:var(--a);border-color:var(--a);color:#fff}
+.sw{display:flex;gap:12px;align-items:center;min-height:46px;width:100%}.sw input{width:22px;height:22px;min-height:0;accent-color:var(--a);flex:none}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 20px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:12px}
+#to{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#111;color:#fff;border-radius:8px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 0 0 2px #fff}
+#to button{background:none;border:0;color:#fff;text-decoration:underline;padding:6px 12px}
+</style>
+<section id="pa" aria-label="Panel de padres"><div class="tabs" id="tb"></div><div id="pc"></div></section>
+</main>
+<div id="to" role="status" hidden><span id="tx"></span><button id="un" data-a="undo">Deshacer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),K='primer-movil-demo-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const APPS=['Agenda','Calculadora','Cámara','Mapas','Música','Notas','Teléfono','WhatsApp'];
+const fresh=()=>({apps:['Agenda','Cámara','Mapas','Notas','Teléfono','WhatsApp'],bed:'22:00',wake:'07:30',extra:0,pause:false,
+ con:[{n:'Mamá',t:''},{n:'Papá',t:''},{n:'Abuela',t:''}],
+ notes:['Llevar la flauta el jueves'],ag:[{d:'Lunes 17:00',x:'Entrenamiento'},{d:'Miércoles',x:'Examen de Ciencias'}],
+ req:[{id:1,k:'app',v:'Calculadora',m:'Es para los deberes',s:'p'}],
+ al:[{x:'Móvil sin conexión durante 3 horas',w:'Jueves, 16:10',r:0},{x:'Intento de instalar una app, bloqueado',w:'Miércoles, 18:42',r:0},{x:'El móvil se ha reiniciado',w:'Martes, 07:55',r:1}]});
+let S=fresh(),U={view:location.hash=='#padres'?'padres':'hijo',tab:'Resumen',scr:'home',time:1050,arg:'',calc:''},prev=null,tid;
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.apps)S={...fresh(),...d}}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const min=h=>{const[a,b]=(h||'0:0').split(':');return a*60+ +b},hm=m=>{m=(m+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dur=m=>m<60?m+' min':(m/60|0)+' h'+(m%60?' '+m%60+' min':'');
+const limit=()=>(min(S.bed)+S.extra)%1440;
+const night=()=>{const t=U.time,a=limit(),b=min(S.wake);return a<=b?t>=a&&t<b:t>=a||t<b};
+const locked=()=>S.pause||night();
+const tel=t=>t.replace(/[^\d+]/g,''),wa=t=>{const d=tel(t).replace(/^\+|^00/,'');return d.length==9?'34'+d:d};
+const what=r=>r.k=='app'?'Usar '+r.v:'30 minutos más esta noche';
+const go=(s,t,c='it',v='')=>`<button class="${c}" data-a="go" data-v="${esc(s)}" data-x="${esc(v)}">${esc(t)}</button>`;
+const back='<button class="sm" data-a="go" data-v="home">‹ Volver</button>';
+const reqs=()=>S.req.filter(r=>r.s=='p');
+
+const scr={
+home(){const L=locked();
+ return `<div class="big">${hm(U.time)}</div>`+(L?`<h2>${S.pause?'Móvil en pausa':'Hora de dormir'}</h2><p>${S.pause?'Tus padres lo han pausado.':'Vuelve a las '+esc(S.wake)+'.'} Disponible: llamar a casa y al 112.</p>`+go('Teléfono','Llamar a casa')+go('112','112')
+ :'<p style="color:#c9c9c9">Hoy hasta las '+hm(limit())+'</p>'+APPS.filter(a=>S.apps.includes(a)).map(a=>go(a,a)).join('')+go('112','112'))
+ +'<hr>'+go('pedir','Pedir permiso','sm')+go('ven','Lo que ven mis padres','sm')},
+'Teléfono'(){return back+'<h2>Teléfono</h2>'+S.con.map((c,i)=>go('llamar',c.n,'it',i)).join('')+go('112','112')},
+llamar(){const c=S.con[U.arg];if(!c)return scr['Teléfono']();return back+`<h2>${esc(c.n)}</h2>`+(tel(c.t)?`<p>${esc(c.t)}</p><a class="b" href="tel:${tel(c.t)}">Llamar</a>`:'<p>Aquí empezaría la llamada. Para que llame de verdad, añade su número en el panel de padres, en Ajustes.</p>')},
+'112'(){return back+'<h2>Emergencias, 112</h2><p>En el móvil real, este botón llama al 112 a cualquier hora, también en pausa.</p><p>Esta demostración no hace la llamada.</p>'},
+WhatsApp(){return back+'<h2>WhatsApp</h2>'+S.con.map(c=>tel(c.t)?`<a class="it" href="https://wa.me/${wa(c.t)}" target="_blank" rel="noopener">${esc(c.n)}</a>`:`<p class="it" style="color:#a8a8a8;margin:0">${esc(c.n)}, sin número</p>`).join('')+'<hr><p>Solo contactos aprobados por tus padres.</p>'},
+Notas(){return back+'<h2>Notas</h2><form data-f="note"><input id="d-note" aria-label="Nota nueva" placeholder="Nota nueva" maxlength="200"><button class="b">Guardar</button></form><ul>'+S.notes.map((n,i)=>`<li>${esc(n)}<button data-a="delnote" data-v="${i}">Borrar</button></li>`).join('')+'</ul>'},
+Agenda(){return back+'<h2>Agenda</h2><ul>'+S.ag.map((n,i)=>`<li><span>${esc(n.x)}<br><span style="color:#c9c9c9">${esc(n.d)}</span></span><button data-a="delag" data-v="${i}">Borrar</button></li>`).join('')+'</ul><form data-f="ag" style="margin-top:16px"><input id="d-agx" aria-label="Qué" placeholder="Qué" maxlength="80"><input id="d-agd" aria-label="Cuándo" placeholder="Cuándo, p. ej. viernes 18:00" maxlength="40"><button class="b">Añadir</button></form>'},
+'Cámara'(){return back+'<h2>Cámara</h2><p>Solo la trasera. La foto no se guarda ni se envía.</p><label class="b" style="cursor:pointer">Hacer una foto<input id="cam" type="file" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0"></label><div id="pic" style="margin-top:14px"></div>'},
+Mapas(){return back+'<h2>Mapas</h2><input id="d-map" aria-label="Destino" placeholder="¿A dónde vas?"><a class="b" id="mapa" target="_blank" rel="noopener" href="https://www.google.com/maps">Ver el camino</a>'},
+'Música'(){return back+'<h2>Música</h2><p>En el móvil real se abriría aquí la app de música que elijan tus padres.</p>'},
+Calculadora(){return back+`<h2 id="cv" style="text-align:right;font-size:40px;min-height:48px;overflow-wrap:anywhere">${esc(U.calc||'0')}</h2><div class="k">`+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0',',','+'].map(k=>`<button data-a="calc" data-v="${k}">${k}</button>`).join('')+'</div><button class="b" data-a="calc" data-v="=">=</button>'},
+pedir(){const o=APPS.filter(a=>!S.apps.includes(a));return back+'<h2>Pedir permiso</h2><form data-f="req"><select id="d-rk" aria-label="Qué quieres pedir"><option value="time">30 minutos más esta noche</option>'+o.map(a=>`<option value="${a}">Usar ${a}</option>`).join('')+'</select><input id="d-rm" aria-label="Por qué" placeholder="¿Por qué? (opcional)" maxlength="120"><button class="b">Enviar</button></form><ul style="margin-top:16px">'+S.req.slice().reverse().map(r=>`<li><span>${esc(what(r))}</span><b>${{p:'Esperando',y:'Concedido',n:'No esta vez'}[r.s]}</b></li>`).join('')+'</ul>'},
+ven(){return back+'<h2>Lo que ven mis padres</h2><p><b>Sí ven</b><br>Cuánto tiempo usas cada app.<br>Si el móvil se reinicia o se queda sin conexión.<br>Si se intenta saltar un bloqueo.<br>Lo que pides aquí.</p><p><b>No ven</b><br>Tus mensajes ni tus llamadas.<br>Lo que escribes.<br>Tus notas ni tus fotos.</p>'}
+};
+const D=['L','M','X','J','V','S','D'],now=[42,55,38,61,74,96,88],old=[58,63,51,70,92,110,104],use=[['WhatsApp',214],['Teléfono',71],['Mapas',58],['Cámara',49],['Agenda',35],['Notas',27]];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const tab={
+Resumen(){const a=sum(now),b=sum(old),mx=Math.max(...now,...old);
+ return `<h2>${dur(a)} esta semana, un ${Math.round((b-a)/b*100)} % menos que la anterior</h2><p class="mut">Datos de ejemplo. Minutos al día: en azul, esta semana; en claro, la anterior.</p><div class="wk">`+D.map((d,i)=>`<div><b>${now[i]}</b><span><i style="height:${now[i]/mx*100}%"></i><i style="height:${old[i]/mx*100}%"></i></span>${d}</div>`).join('')+'</div><h3>En qué lo ha usado</h3>'+use.map(u=>`<div class="row"><span>${u[0]}</span><i style="width:${u[1]/use[0][1]*100}%"></i><b>${dur(u[1])}</b></div>`).join('')+'<h3>Por la noche</h3><p>12 minutos después de las 22:00, repartidos en dos días.</p><p class="mut" style="margin-top:20px">El informe no incluye mensajes, llamadas ni nada de lo que escribe. Tu hijo puede ver esta misma lista en su móvil.</p>'},
+Avisos(){return '<h2>Avisos</h2><ul>'+S.al.map((a,i)=>`<li><div>${a.r?esc(a.x):'<b>'+esc(a.x)+'</b>'}<br><span class="mut">${esc(a.w)}</span></div>${a.r?'<span class="mut">Visto</span>':`<button class="bt" data-a="seen" data-v="${i}">Marcar como visto</button>`}</li>`).join('')+'</ul><h3>Probar un aviso</h3><p class="mut">En el producto real los enviaría el móvil.</p><div class="f">'+['El móvil se ha reiniciado','Móvil sin conexión','Intento de saltarse un bloqueo'].map(x=>`<button class="bt" data-a="sim" data-v="${x}">${x}</button>`).join('')+'</div>'},
+Solicitudes(){const p=reqs(),h=S.req.filter(r=>r.s!='p').reverse();return `<h2>${p.length?'Tu hijo te pide permiso':'No hay nada pendiente'}</h2>`+(p.length?'':'<p class="mut">Cuando pida algo desde su móvil, aparecerá aquí.</p>')+'<ul>'+p.map(r=>`<li><div><b>${esc(what(r))}</b>${r.m?'<br>«'+esc(r.m)+'»':''}</div><button class="bt y" data-a="ans" data-v="${r.id}" data-x="y">Aprobar</button><button class="bt" data-a="ans" data-v="${r.id}" data-x="n">Ahora no</button></li>`).join('')+'</ul>'+(h.length?'<h3>Respondidas</h3><ul>'+h.map(r=>`<li><div>${esc(what(r))}</div><span class="mut">${r.s=='y'?'Aprobada':'No aprobada'}</span></li>`).join('')+'</ul>':'')},
+Ajustes(){return `<h2>Ajustes</h2><ul><li><div><b>${S.pause?'El móvil está en pausa':'Pausar el móvil ahora'}</b><br><span class="mut">Siempre podrá llamar a casa y al 112.</span></div><button class="bt ${S.pause?'y':''}" data-a="pause">${S.pause?'Reanudar':'Pausar'}</button></li></ul><h3>Apps permitidas</h3><div class="g2">`+APPS.map((a,i)=>`<label class="sw"><input type="checkbox" id="ap${i}" data-app="${a}" ${S.apps.includes(a)?'checked':''} ${a=='Teléfono'?'disabled':''}>${a}${a=='Teléfono'?' (siempre)':''}</label>`).join('')+`</div><h3>Horario</h3><div class="f"><label>Se apaga a las<input type="time" id="bed" value="${esc(S.bed)}"></label><label>Vuelve a las<input type="time" id="wake" value="${esc(S.wake)}"></label></div>${S.extra?`<p style="margin-top:10px">Esta noche, ${S.extra} minutos más: hasta las ${hm(limit())}. <button class="bt" data-a="noextra">Quitar</button></p>`:''}<h3>Contactos</h3><p class="mut">Los números se guardan solo en este dispositivo.</p><ul>`+S.con.map((c,i)=>`<li><div><b>${esc(c.n)}</b><br><span class="mut">${esc(c.t||'Sin número')}</span></div><button class="bt" data-a="delcon" data-v="${i}">Quitar</button></li>`).join('')+'</ul><form data-f="con" class="f"><label>Nombre<input id="d-cn" maxlength="30"></label><label>Número<input id="d-ct" type="tel" maxlength="20"></label><button class="bt y">Guardar contacto</button></form><p class="mut" style="margin-top:6px">Si el nombre ya existe, se cambia su número.</p><h3>Demostración</h3><button class="bt" data-a="reset">Volver a los datos de ejemplo</button>'}
+};
+const vals=()=>Object.fromEntries([...document.querySelectorAll('[id^="d-"]')].map(e=>[e.id,e.value]));
+const put=v=>{for(const i in v){const e=$(i);if(e&&v[i]){const o=e.value;e.value=v[i];if(e.tagName=='SELECT'&&!e.value)e.value=o}}mapa()};
+const mapa=()=>{const e=$('d-map');if(e)$('mapa').href=e.value.trim()?'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(e.value.trim()):'https://www.google.com/maps'};
+function draw(keep=vals()){
+ const f=document.activeElement?.id,ok=['home','Teléfono','llamar','112','pedir','ven'];
+ if((locked()&&!ok.includes(U.scr))||(APPS.includes(U.scr)&&!S.apps.includes(U.scr)))U.scr='home';
+ $('ck').textContent=U.scr=='home'?'Primer móvil':hm(U.time);
+ $('cs').innerHTML=scr[U.scr]();$('pc').innerHTML=tab[U.tab]();
+ const n={Avisos:S.al.filter(a=>!a.r).length,Solicitudes:reqs().length};
+ $('tb').innerHTML=Object.keys(tab).map(t=>`<button id="tab-${t}" data-a="tab" data-v="${t}" aria-pressed="${t==U.tab}">${t}${n[t]?`<span class="n">${n[t]}</span>`:''}</button>`).join('');
+ $('m').className=U.view[0];
+ for(const[i,on]of[['v0',U.view=='hijo'],['v1',U.view=='padres'],['t0',U.time==1050],['t1',U.time==1330]])$(i).setAttribute('aria-pressed',on);
+ put(keep);if(f)$(f)?.focus({preventScroll:true});
+}
+const toast=(t,u)=>{$('tx').textContent=t;$('un').hidden=!u;$('to').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('to').hidden=true,6000)};
+const act=(fn,t)=>{prev=JSON.stringify(S);fn();save();draw();if(t)toast(t,true)};
+const calc=k=>{let c=U.calc;if(k=='C')c='';else if(k=='='){const m=c.match(/^(-?[\d,]+)([+−×÷])([\d,]+)$/);if(m){const a=+m[1].replace(',','.'),b=+m[3].replace(',','.'),r={'+':a+b,'−':a-b,'×':a*b,'÷':b?a/b:NaN}[m[2]];c=Number.isFinite(r)?String(+r.toFixed(8)).replace('.',','):'Error'}}
+ else{if(c=='Error')c='';if(/[+−×÷]/.test(k)){if(/[+−×÷]/.test(c)&&/\d$/.test(c)){U.calc=c;calc('=');c=U.calc}c=c.replace(/[+−×÷]$/,'');if(c&&c!='Error')c+=k}else if(!(k==','&&/(^|[+−×÷])(\d*,\d*)?$/.test(c))&&c.length<18)c+=k}U.calc=c};
+const A={
+ view(v){U.view=v;try{history.replaceState(null,'','#'+v)}catch(e){}draw();scrollTo(0,0)},tab(v){U.tab=v;draw()},time(v){U.time=+v;draw()},
+ go(v,x){U.scr=v;U.arg=x;draw({});$('cs').scrollTop=0},calc(v){calc(v);$('cv').textContent=U.calc||'0'},
+ delnote(v){act(()=>S.notes.splice(v,1),'Nota borrada')},delag(v){act(()=>S.ag.splice(v,1),'Cita borrada')},delcon(v){act(()=>S.con.splice(v,1),'Contacto quitado')},
+ seen(v){act(()=>S.al[v].r=1)},sim(v){act(()=>S.al.unshift({x:v,w:'Ahora, aviso de prueba',r:0}),'Aviso recibido')},
+ ans(v,x){const r=S.req.find(r=>r.id==v);act(()=>{r.s=x;if(x=='y')r.k=='app'?S.apps.includes(r.v)||S.apps.push(r.v):S.extra+=30},x=='y'?'Aprobado. Ya lo ve en su móvil':'Respondido')},
+ pause(){act(()=>S.pause=!S.pause,S.pause?'Móvil reanudado':'Móvil en pausa')},noextra(){act(()=>S.extra=0,'Horario normal')},
+ reset(){act(()=>S=fresh(),'Datos de ejemplo restaurados')},undo(){if(prev){S=JSON.parse(prev);prev=null;save();draw();$('to').hidden=true}}
+};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v,b.dataset.x)});
+addEventListener('input',e=>{if(e.target.id=='d-map')mapa()});
+addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.app)act(()=>S.apps=t.checked?[...S.apps,t.dataset.app]:S.apps.filter(a=>a!=t.dataset.app),t.dataset.app+(t.checked?' permitida':' retirada'));
+ if((t.id=='bed'||t.id=='wake')&&t.value)act(()=>S[t.id]=t.value,'Horario cambiado');
+ if(t.id=='cam'&&t.files[0]){const i=new Image;i.alt='Foto recién hecha';i.src=URL.createObjectURL(t.files[0]);$('pic').replaceChildren(i)}});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,g=i=>$(i).value.trim(),z=(...i)=>i.forEach(x=>$(x).value='');
+ if(f=='note'&&g('d-note')){const n=g('d-note');z('d-note');act(()=>S.notes.unshift(n),'Nota guardada')}
+ if(f=='ag'&&g('d-agx')){const o={x:g('d-agx'),d:g('d-agd')||'Sin fecha'};z('d-agx','d-agd');act(()=>S.ag.push(o),'Cita añadida')}
+ if(f=='con'&&g('d-cn')){const o={n:g('d-cn'),t:g('d-ct')};z('d-cn','d-ct');act(()=>{const c=S.con.find(c=>c.n.toLowerCase()==o.n.toLowerCase());c?c.t=o.t:S.con.push(o)},'Contacto guardado')}
+ if(f=='req'){const v=g('d-rk'),m=g('d-rm'),k=v=='time'?'time':'app';if(S.req.some(r=>r.s=='p'&&r.k==k&&(k=='time'||r.v==v)))return toast('Ya lo has pedido. Falta la respuesta');z('d-rm');act(()=>S.req.push({id:Date.now(),k,v,m,s:'p'}),'Enviado a tus padres')}});
+addEventListener('storage',e=>{if(e.key==K){load();draw()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h=='hijo'||h=='padres'){U.view=h;draw()}});
+load();
+const start=d=>{if(d?.U)U=d.U;if(!scr[U.scr])U.scr='home';draw(d?.f||{})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({U,f:vals()}));hot?.ready?hot.ready(start):start(hot?.data);
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script></body></html>
