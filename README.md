@@ -17,7 +17,8 @@ Albor no bloquea otras apps ni mide el tiempo de uso. El horario y las apps
 permitidas cambian solo su propio menú. El PIN evita entrar por descuido; no es
 una medida de seguridad. Los datos se guardan solo en el navegador del móvil.
 
-En la app instalada, el 112 abre el teléfono con el número marcado.
+La cámara usa solo la trasera dentro de Albor; la app de cámara del móvil sigue
+disponible. En la app instalada, el 112 abre el teléfono con el número marcado.
 
 ## Instalación
 
